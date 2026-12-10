@@ -24,6 +24,30 @@
           "value": "猜想精确刻画了哪些系数模 4 余 2，并断言从第二项起其余系数全是 4 的倍数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first relevant index is n = 2 with k = 0. Index 1 is excluded by the conjecture, degree 0 represents the constant term, and n = 4 is in the residue-0 case.",
+        "correspondence": {
+          "conclusion": "At every n > 1, the target gives two equivalences between the integer residue modulo 4 and the complementary index predicates, with residues 2 and 0 respectively.",
+          "correspondence": "The source cases exhaust all indices in range. Distinct residues 2 and 0 modulo 4 yield both reverse implications, and the two Lean equivalences recover the source implications directly.",
+          "definitions": "OEIS FORMULA and EXAMPLE give an ordinary formal series whose coefficient of x^n is a(n). Lean uses PowerSeries ℤ and reads that coefficient as coeff n A.",
+          "hypotheses": "The source series starts at degree 1 with coefficient 1. The target fixes its zero constant coefficient and unit linear coefficient and assumes xA(x) = A(x² + 2x³).",
+          "reviewer": "site-review-Uv7Y4JqwVJXNf50wnsAqMePNDJGQKw9d0Eh-8ieoaHM",
+          "scope": "The target covers the entire conjecture in COMMENTS paragraph 2. Hanna’s original conjecture and TrureTuring’s later Lean result receive separate attribution.",
+          "source_statement": "Paul D. Hanna’s OEIS A389536, COMMENTS paragraph 2, asks whether every n > 1 has residue 2 when n = 2^k + 1 for some k ≥ 0 and residue 0 otherwise."
+        },
+        "dependencies": "The target uses Mathlib’s formal power series substitution with zero-constant inner series. The pinned upstream generating_equation and generating_unique identify the series, and hanna_conjecture proves both branches.",
+        "domains": "The variable A ranges over integer ordinary formal power series, a(n) is an integer, and the source restrictions n > 1 and k ≥ 0 agree with the stated natural-number quantifiers.",
+        "evidence": {
+          "audit_sha256": "1448805a6f43448bc4b16563442dca80e725caf3e15fe760f30e80b286426ff1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1991603326cc1db0eedbb5de52371bf18d7254c16f35e955e5b2888ce9eb855c"
+        },
+        "nonvacuity": "The pinned generating_equation theorem supplies a normalized integer series satisfying all hypotheses, and generating_unique identifies every such series with it.",
+        "preparer": "site-publication-cbe1e56ece3f5068dcd450fd5a02ff857065db26",
+        "reviewer": "site-review-Uv7Y4JqwVJXNf50wnsAqMePNDJGQKw9d0Eh-8ieoaHM",
+        "source_sha256": "442814adb2b682fb35686a73113fefe0d2ae055e1d384707d09e382c78dc896e",
+        "target_digest": "0425e316ff446ec1da86786cd3722b3cec7c6bdb30267aa4c53e92eb41208e5c"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "cbe1e56ece3f5068dcd450fd5a02ff857065db26",
         "sha256": "442814adb2b682fb35686a73113fefe0d2ae055e1d384707d09e382c78dc896e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0425e316ff446ec1da86786cd3722b3cec7c6bdb30267aa4c53e92eb41208e5c"
     }
   }
