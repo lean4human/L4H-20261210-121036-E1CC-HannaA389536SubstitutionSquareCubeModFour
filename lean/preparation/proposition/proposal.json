@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A(x)=\\sum_{n\\ge1}a(n)x^n\\in\\mathbb{Z}[[x]]",
+      "id": "ordinary-integer-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series has $a(0)=0$ and $a(1)=1$.",
+      "id": "normalization",
+      "lean_fragment": "constantCoeff A = 0 →\n    coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "xA(x)=A(x^2+2x^3).",
+      "id": "square-cube-substitution",
+      "lean_fragment": "X * A = A.subst (X ^ 2 + 2 * X ^ 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $n>1$?",
+      "id": "index-range",
+      "lean_fragment": "∀ n : ℕ, 1 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)\\equiv\n\\begin{cases}\n2 & \\text{if } n=2^k+1 \\text{ for some integer } k\\ge 0,\\\\\n0 & \\text{otherwise}.\n\\end{cases}\\pmod{4}.\n$$",
+      "id": "complete-mod-four-partition",
+      "lean_fragment": "(coeff n A % 4 = 2 ↔ ∃ k : ℕ, n = 2 ^ k + 1) ∧\n      (coeff n A % 4 = 0 ↔ ¬ ∃ k : ℕ, n = 2 ^ k + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cbe1e56ece3f5068dcd450fd5a02ff857065db26",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the normalized ordinary integer power series and both residue equivalences at every index greater than one. The cited uniqueness theorem identifies the quantified series with the sequence that the upstream proof treats.",
+      "credit": "Paul D. Hanna is credited as the proposer in OEIS A389536, whose AUTHOR line is dated 28 October 2025. TrureTuring’s fixed Lean theorem hanna_conjecture supplies the subsequent complete formal proof.",
+      "motivation": "Hanna’s conjecture asks for the exact residues modulo 4 of an integer sequence defined by formal composition. After the initial coefficient, the exceptional indices are precisely one more than a power of two.",
+      "statement": "Let $a(n)$ be the coefficient sequence of OEIS A389536. Does the following congruence hold for every integer $n>1$?\n\n$$\na(n)\\equiv\n\\begin{cases}\n2 & \\text{if } n=2^k+1 \\text{ for some integer } k\\ge 0,\\\\\n0 & \\text{otherwise}.\n\\end{cases}\\pmod{4}.\n$$",
+      "title": "Hanna’s modulo 4 conjecture for OEIS A389536"
+    },
+    "zh": {
+      "contribution": "Lean 固定目标形式化归一化的整数系数普通形式幂级数，并覆盖所有大于 1 的下标及两个余数等价式。引用的唯一性定理将任意满足条件的级数对应到上游定理中的同一数列。",
+      "credit": "猜想归于 Paul D. Hanna，OEIS A389536 的作者栏日期为 2025 年 10 月 28 日。TrureTuring 的固定 Lean 声明 hanna_conjecture 提供后续的完整形式证明。",
+      "motivation": "Hanna 的猜想要求精确分类一个由形式代换定义的整数数列的模 4 余数。从第二项起，特殊下标恰好比 2 的某个非负整数次幂大 1。",
+      "statement": "设 $a(n)$ 为 OEIS A389536 的系数数列。对每个整数 $n>1$，是否都有下列同余式？\n\n$$\na(n)\\equiv\n\\begin{cases}\n2 & \\text{若存在整数 } k\\ge 0 \\text{ 使 } n=2^k+1,\\\\\n0 & \\text{其余情形}.\n\\end{cases}\\pmod{4}.\n$$",
+      "title": "Hanna 关于 OEIS A389536 的模 4 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121036-E1CC-HannaA389536SubstitutionSquareCubeModFour",
+  "review_scope": {
+    "boundary_cases": "The first relevant index is n = 2 with k = 0. Index 1 is excluded by the conjecture, degree 0 represents the constant term, and n = 4 is in the residue-0 case.",
+    "correspondence": {
+      "conclusion": "At every n > 1, the target gives two equivalences between the integer residue modulo 4 and the complementary index predicates, with residues 2 and 0 respectively.",
+      "correspondence": "The source cases exhaust all indices in range. Distinct residues 2 and 0 modulo 4 yield both reverse implications, and the two Lean equivalences recover the source implications directly.",
+      "definitions": "OEIS FORMULA and EXAMPLE give an ordinary formal series whose coefficient of x^n is a(n). Lean uses PowerSeries ℤ and reads that coefficient as coeff n A.",
+      "hypotheses": "The source series starts at degree 1 with coefficient 1. The target fixes its zero constant coefficient and unit linear coefficient and assumes xA(x) = A(x² + 2x³).",
+      "reviewer": "site-review-Uv7Y4JqwVJXNf50wnsAqMePNDJGQKw9d0Eh-8ieoaHM",
+      "scope": "The target covers the entire conjecture in COMMENTS paragraph 2. Hanna’s original conjecture and TrureTuring’s later Lean result receive separate attribution.",
+      "source_statement": "Paul D. Hanna’s OEIS A389536, COMMENTS paragraph 2, asks whether every n > 1 has residue 2 when n = 2^k + 1 for some k ≥ 0 and residue 0 otherwise."
+    },
+    "dependencies": "The target uses Mathlib’s formal power series substitution with zero-constant inner series. The pinned upstream generating_equation and generating_unique identify the series, and hanna_conjecture proves both branches.",
+    "domains": "The variable A ranges over integer ordinary formal power series, a(n) is an integer, and the source restrictions n > 1 and k ≥ 0 agree with the stated natural-number quantifiers.",
+    "nonvacuity": "The pinned generating_equation theorem supplies a normalized integer series satisfying all hypotheses, and generating_unique identifies every such series with it.",
+    "preparer": "site-publication-cbe1e56ece3f5068dcd450fd5a02ff857065db26",
+    "reviewer": "site-review-Uv7Y4JqwVJXNf50wnsAqMePNDJGQKw9d0Eh-8ieoaHM",
+    "source_sha256": "442814adb2b682fb35686a73113fefe0d2ae055e1d384707d09e382c78dc896e",
+    "target_digest": "0425e316ff446ec1da86786cd3722b3cec7c6bdb30267aa4c53e92eb41208e5c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A389536, COMMENTS (%C), second paragraph. “Conjecture: for n > 1, a(n) == 2 (mod 4) when n = 2^k + 1 (for some k >= 0) otherwise a(n) is divisible by 4.”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A389536. TrureTuring’s D5.S1.Recurrence.Invariants.SubstitutionSquareCubeModFour.hanna_conjecture proves the complete residue classification at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The same module identifies the sequence by its normalized substitution equation.",
+    "revision": "cbe1e56ece3f5068dcd450fd5a02ff857065db26",
+    "sha256": "442814adb2b682fb35686a73113fefe0d2ae055e1d384707d09e382c78dc896e"
+  },
+  "source_digest": "442814adb2b682fb35686a73113fefe0d2ae055e1d384707d09e382c78dc896e",
+  "sources": {
+    "README.md": {
+      "sha256": "442814adb2b682fb35686a73113fefe0d2ae055e1d384707d09e382c78dc896e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    constantCoeff A = 0 →\n    coeff 1 A = 1 →\n    X * A = A.subst (X ^ 2 + 2 * X ^ 3) →\n    ∀ n : ℕ, 1 < n →\n      (coeff n A % 4 = 2 ↔ ∃ k : ℕ, n = 2 ^ k + 1) ∧\n      (coeff n A % 4 = 0 ↔ ¬ ∃ k : ℕ, n = 2 ^ k + 1)\n",
+    "state": "preparing",
+    "target_digest": "0425e316ff446ec1da86786cd3722b3cec7c6bdb30267aa4c53e92eb41208e5c"
+  },
+  "target_id": "proposition"
+}
