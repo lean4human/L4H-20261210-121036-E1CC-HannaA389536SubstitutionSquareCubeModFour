@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The displayed sum starts at n = 1. Lean includes degree 0 in the series type and sets that coefficient to zero explicitly.",
+      "clause": "ordinary-integer-series",
+      "conclusion": "The residue assertions concern the ordinary integer coefficients of the same normalized series at all the required indices.",
+      "definitions": "FORMULA begins with the ordinary sum over n ≥ 1, so a(n) is the coefficient of x^n. PowerSeries ℤ and coeff n A express these objects directly.",
+      "dependencies": "Mathlib supplies the formal series type and coefficient map. The fixed definition generatingSeries is PowerSeries.mk a.",
+      "hypotheses": "The coefficients in OEIS DATA are integers. The series expansion in FORMULA and EXAMPLE gives the indexing and supports the two normalization premises.",
+      "nonvacuity": "The fixed generating_equation theorem supplies a PowerSeries ℤ with these premises, and the source exhibits its initial terms.",
+      "quantifiers": "Lean quantifies over every integer formal power series A. The normalization and equation restrict those series to the one specified in the source.",
+      "scope_and_credit": "The ordinary generating series comes from Hanna’s OEIS entry. The identification with the upstream integer series is due to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree 0 represents the omitted constant term and degree 1 carries the leading coefficient. The residue assertion begins at degree 2.",
+      "clause": "normalization",
+      "conclusion": "The unit linear coefficient fixes the normalization of the series in the residue assertion. Both equalities retain the sequence chosen by Hanna.",
+      "definitions": "The expressions constantCoeff A and coeff 1 A read the degree-zero and degree-one ordinary coefficients of A, respectively.",
+      "dependencies": "The fixed theorem generating_unique assumes exactly these coefficient equalities and the same substitution identity before identifying the series.",
+      "hypotheses": "FORMULA starts at degree 1, OFFSET gives first index 1, and DATA and EXAMPLE fix the first coefficient to 1. These justify both equalities.",
+      "nonvacuity": "At the fixed upstream revision, generating_equation gives both coefficient equalities together with the substitution identity.",
+      "quantifiers": "Both coefficient equalities constrain every candidate A before the target quantifies over the indices n in its conclusion.",
+      "scope_and_credit": "The normalization is sourced from Hanna’s expansion. The existence and uniqueness of the matching normalized formal series are supported by the cited TrureTuring declarations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner series starts in degree 2, so ordinary formal composition is coefficientwise defined even at degree 0. The equality is between formal series.",
+      "clause": "square-cube-substitution",
+      "conclusion": "The assumption selects the coefficients of the specified substitution equation for use in the residue classification.",
+      "definitions": "A.subst (X ^ 2 + 2 * X ^ 3) denotes formal composition by the square plus twice the cube. The inner series has zero constant coefficient.",
+      "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution. The fixed upstream generating_unique has precisely the same equation as its final premise.",
+      "hypotheses": "NAME and FORMULA (1) show A(x) = A(x² + 2x³) / x. EXAMPLE states the exact multiplied identity used in the target.",
+      "nonvacuity": "The fixed generating_equation proves this same formal identity for its generatingSeries with both source normalizations.",
+      "quantifiers": "The identity is imposed as a single formal equality on each candidate A and therefore applies coefficientwise at every degree.",
+      "scope_and_credit": "Hanna’s defining substitution is given in NAME and FORMULA (1), with the multiplied form in EXAMPLE. TrureTuring supplies the formal existence and uniqueness evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index 1 is the normalization coefficient and is outside the conjecture. Index 2 is included as 2^0 + 1.",
+      "clause": "index-range",
+      "conclusion": "Both congruence cases are asserted for every index in range, including all the exceptional and all the complementary indices.",
+      "definitions": "The natural number n is the index and degree of the ordinary coefficient extracted by coeff n A.",
+      "dependencies": "The fixed hanna_conjecture declaration has exactly the arguments n : ℕ and hn : 1 < n for its two residue equivalences.",
+      "hypotheses": "The only local restriction on n is 1 < n. The three conditions on A hold before this universal index quantifier.",
+      "nonvacuity": "The domain n > 1 contains n = 2 and n = 4, and the pinned generating_equation supplies a series to which the assertion applies.",
+      "quantifiers": "COMMENTS paragraph 2 covers each integer n > 1. Quantifying over n : ℕ under 1 < n gives exactly these indices.",
+      "scope_and_credit": "Hanna’s cutoff applies to both branches. The theorem cited from TrureTuring covers all such indices, with the same cutoff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness k = 0 gives n = 2, and k = 1 gives n = 3. Index 4 has no witness and belongs to the remainder-zero branch.",
+      "clause": "complete-mod-four-partition",
+      "conclusion": "The source assigns residue 2 if the predicate holds and 0 if it fails. Because the residues differ, these implications force both reverse implications, and the Lean equivalences imply the source cases.",
+      "definitions": "The predicate is exactly n = 2^k + 1. The expression coeff n A % 4 is the integer remainder modulo the positive modulus 4.",
+      "dependencies": "The pinned hanna_conjecture states the two complete equivalences for upstream a. Uniqueness and the definition of generatingSeries transfer them to coeff n A.",
+      "hypotheses": "Both equivalences use the same normalized series and the same n > 1 premise. The case distinction imposes no extra hypothesis on the conjecture.",
+      "nonvacuity": "OEIS DATA shows a(2) = 2 and a(4) = 8, with residues 2 and 0. Both cases occur in the normalized series.",
+      "quantifiers": "For each admissible n the exceptional condition is existential over k : ℕ, which matches some integer k ≥ 0. The complement negates this entire existence statement.",
+      "scope_and_credit": "The two complementary branches form the single conjecture in Hanna’s second COMMENTS paragraph. The pinned TrureTuring theorem proves the full positive proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1991603326cc1db0eedbb5de52371bf18d7254c16f35e955e5b2888ce9eb855c",
+  "repository": "lean4human/L4H-20261210-121036-E1CC-HannaA389536SubstitutionSquareCubeModFour",
+  "reviewer_operation": "site-review-Uv7Y4JqwVJXNf50wnsAqMePNDJGQKw9d0Eh-8ieoaHM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original conjecture in OEIS A389536, COMMENTS paragraph 2, gives all n > 1 and two exhaustive residues modulo 4. FORMULA (1), OFFSET, DATA and EXAMPLE determine the normalized integer ordinary generating series and its substitution identity. The frozen README and Lean capture the three defining assumptions, the universal range, and both complementary conclusions. The displayed coefficients illustrate the series. The neighboring analytic statements, alternative formulas and computations are presented as background in the entry. All mathematical obligations of this conjecture are represented.",
+  "source_digest": "442814adb2b682fb35686a73113fefe0d2ae055e1d384707d09e382c78dc896e",
+  "target_id": "proposition"
+}
